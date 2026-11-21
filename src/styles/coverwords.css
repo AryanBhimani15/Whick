@@ -1,0 +1,113 @@
+/* The words of the Cover style: real elements, turned in 3D.
+   Every rule is scoped to .words so it can't reach other parts of the page. */
+
+.words {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  perspective: 120vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  /* Set from the album art at runtime. */
+  --cream: #efe7b8;
+  --ink: #0b0a07;
+  --side: color-mix(in oklab, var(--cream) 54%, #000);
+  --cast: rgb(0 0 0 / 0.3);
+  --halo: rgb(0 0 0 / 0.22);
+}
+body.words-on .words {
+  opacity: 1;
+}
+/* On a bright cover the words throw a firmer shadow. */
+.words.bright {
+  --cast: rgb(0 0 0 / 0.46);
+  --halo: rgb(0 0 0 / 0.34);
+}
+
+.words .word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  font-family: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', 'Nirmala UI', 'Malgun Gothic', 'Yu Gothic UI', system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  will-change: transform, opacity;
+  --slab: 0;
+}
+
+/* The softer vocal parts use upright lettering with a lighter weight. */
+.words .word.quote,
+.words .word.aside {
+  font-weight: 650;
+}
+
+.words .word .face,
+.words .word .ink {
+  display: flex;
+  align-items: center;
+  gap: 0.16em;
+  padding: 0.1em 0.14em 0.12em;
+}
+
+/* Light text: lit from above, with a thin darker edge below and a soft shadow. */
+.words .word .face {
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--cream) 78%, #fff) 8%,
+    var(--cream) 52%,
+    color-mix(in oklab, var(--cream) 86%, #000) 96%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: calc(1 - var(--slab));
+  filter: drop-shadow(0 0.016em 0 var(--side)) drop-shadow(0 0.016em 0 var(--side)) drop-shadow(0 0.06em 0.07em var(--cast)) drop-shadow(0 0.05em 0.3em var(--halo));
+}
+.words .word.quote .face,
+.words .word.aside .face {
+  --vocal-ivory: rgb(255 249 178 / 0.87);
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 252 190 / 0.91),
+    var(--vocal-ivory) 54%,
+    rgb(255 245 165 / 0.83)
+  );
+  filter: drop-shadow(0 0.026em 0.04em rgb(0 0 0 / 0.24));
+}
+.words .word .face svg {
+  stroke: var(--cream);
+}
+.words .word.quote .face svg,
+.words .word.aside .face svg {
+  stroke: var(--vocal-ivory);
+}
+
+/* A waiting word: dark text on a pale slab. Both fade as the word takes its turn. */
+.words .word .plate {
+  position: absolute;
+  inset: 0.03em 0;
+  background: var(--cream);
+  opacity: var(--slab);
+}
+.words .word .ink {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  opacity: var(--slab);
+}
+.words .word .ink svg {
+  stroke: var(--ink);
+}
+
+.words .word svg {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

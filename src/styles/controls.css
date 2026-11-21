@@ -1,0 +1,94 @@
+/* The control bar at the bottom of the lyrics screen. */
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  transform: translate(-50%, 1.2vh);
+  display: grid;
+  justify-items: center;
+  gap: 1.3vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+body.controls-on .controls {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+body.controls-on {
+  cursor: default;
+}
+/* Messages move up out of the bar's way. */
+body.controls-on .toast {
+  bottom: 16vh;
+}
+
+.controls .row {
+  display: flex;
+  align-items: center;
+  gap: 1.5vh;
+}
+
+/* Small, pale and see-through: there when you look for it, quiet otherwise. */
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 3.5vh;
+  height: 3.5vh;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(14px);
+  color: rgb(255 255 255 / 0.86);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.controls button:hover {
+  background: rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+.controls button:active {
+  transform: scale(0.92);
+}
+.controls button:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.9);
+  outline-offset: 2px;
+}
+.controls svg {
+  width: 46%;
+  height: 46%;
+  fill: currentColor;
+}
+
+.controls .icon-pause,
+.controls button.playing .icon-play {
+  display: none;
+}
+.controls button.playing .icon-pause {
+  display: block;
+}
+
+.controls .row.small button {
+  width: 3vh;
+  height: 3vh;
+  min-width: 24px;
+  min-height: 24px;
+}
+.controls button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.62);
+  color: #17141c;
+}
+.controls .row.small button.word {
+  width: auto;
+  padding: 0 1.7vh;
+  border-radius: 10vh;
+  font-size: 1.45vh;
+  font-weight: 600;
+  line-height: 1;
+}

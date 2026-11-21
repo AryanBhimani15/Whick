@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wick</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/ambient.css" />
+    <link rel="stylesheet" href="styles/coverwords.css" />
+    <link rel="stylesheet" href="styles/controls.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <div class="art a"></div>
+      <div class="art b"></div>
+      <div class="scrim"></div>
+    </div>
+
+    <canvas id="cover" aria-hidden="true"></canvas>
+    <div class="motion" aria-hidden="true"><video id="motion" preload="auto"></video></div>
+    <canvas id="stage" aria-label="Lyrics"></canvas>
+    <div class="words" id="words" aria-hidden="true"></div>
+
+    <div class="hud">
+      <div class="clock" id="clock">
+        <span class="time" id="clock-time"></span>
+        <span class="date" id="clock-date"></span>
+      </div>
+
+      <div class="empty" id="empty">
+        <p class="headline" id="empty-headline"></p>
+        <p class="byline" id="empty-byline"></p>
+        <p class="reason" id="empty-reason"></p>
+      </div>
+
+      <div class="track off" id="track">
+        <img class="cover" id="track-cover" alt="" />
+        <div>
+          <p class="title" id="track-title"></p>
+          <p class="artist" id="track-artist"></p>
+        </div>
+      </div>
+
+      <p class="toast" id="toast" role="status"></p>
+
+      <div class="controls" id="controls">
+        <div class="row">
+          <button type="button" data-action="earlier" aria-label="Lyrics earlier" title="Lyrics earlier">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z" /></svg>
+          </button>
+          <button type="button" data-action="previous" aria-label="Previous track" title="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.4v14H5zM20 5.2v13.6L9 12z" /></svg>
+          </button>
+          <button type="button" class="main" data-action="toggle" aria-label="Play">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z" /></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" /></svg>
+          </button>
+          <button type="button" data-action="next" aria-label="Next track" title="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5H19v14h-2.4zM4 5.2v13.6L15 12z" /></svg>
+          </button>
+          <button type="button" data-action="later" aria-label="Lyrics later" title="Lyrics later">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" /></svg>
+          </button>
+        </div>
+        <div class="row small">
+          <button type="button" data-action="dark" aria-label="Dark screen" title="Dark screen" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          </button>
+          <button type="button" data-action="glyphs" aria-label="Glyphs" title="Glyphs" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></svg>
+          </button>
+          <button type="button" data-action="style" aria-label="Next style" title="Next style">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2.6H4zM4 10.7h11v2.6H4zM4 16.4h14V19H4z" /></svg>
+          </button>
+          <button type="button" class="word" data-action="settings">Settings</button>
+          <button type="button" data-action="close" aria-label="Hide lyrics" title="Hide lyrics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 4.9L12 10.6l5.7-5.7 1.400 1.400L13.400 12l5.700 5.700-1.400 1.400L12 13.400l-5.700 5.700-1.400-1.400L10.600 12 4.900 6.300z" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/ambient.js"></script>
+    <script type="module" src="js/controls.js"></script>
+  </body>
+</html>
